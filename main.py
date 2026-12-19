@@ -71,6 +71,12 @@ while running:
         text = font.render("GAME OVER", True, (255, 0, 0))
         meteors.clear()
         screen.blit(text, (800, 400))
+        text_y = font.render("PRESS Y TO TRY AGAIN!", True, (0, 255, 0))
+        screen.blit(text_y, (650, 800))
+        keys = pygame.key.get_pressed()
+        if keys[pygame.K_y]:
+            game_over = False
+            score = 0
 
     elif won == True:
         pygame.mixer.music.stop()
